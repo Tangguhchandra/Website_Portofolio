@@ -1122,6 +1122,15 @@ ul {
 }
 
 @media (max-width: 768px) {
+   .typing-wrapper {
+        display: block;
+        width: 100%;
+        font-size: 0.85rem;
+        white-space: nowrap;
+        overflow: hidden;
+        height: 24px;
+        margin-bottom: 20px;
+    }
     .hamburger {
         display: flex;
         z-index: 1005;
