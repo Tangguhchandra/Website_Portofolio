@@ -136,18 +136,34 @@ ul {
 .navbar {
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
     z-index: 1000;
     padding: 20px 0;
-    transition: var(--transition);
+    transition: padding 0.35s ease;
+}
+
+/* Gunakan ::before untuk efek blur agar tidak menjebak position: fixed milik .nav-links di HP */
+.navbar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(7, 8, 15, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-glass);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    z-index: -1;
+    pointer-events: none;
 }
 
 .navbar.scrolled {
     padding: 14px 0;
-    background: rgba(7, 8, 15, 0.82);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--border-glass);
+}
+
+.navbar.scrolled::before {
+    opacity: 1;
 }
 
 .nav-container {
@@ -1106,20 +1122,56 @@ ul {
 }
 
 @media (max-width: 768px) {
-    .hamburger { display: flex; z-index: 1002; }
+    .hamburger {
+        display: flex;
+        z-index: 1005;
+        position: relative;
+        padding: 6px;
+    }
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(8.5px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-8.5px) rotate(-45deg);
+    }
     .nav-links {
         position: fixed;
-        inset: 0;
-        background: rgba(7, 8, 15, 0.96);
-        backdrop-filter: blur(20px);
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100dvh;
+        min-height: 100vh;
+        background: rgba(7, 8, 15, 0.98);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
         flex-direction: column;
+        align-items: center;
         justify-content: center;
-        gap: 26px;
-        transform: translateX(100%);
-        transition: transform 0.4s ease;
+        gap: 24px;
+        padding: 80px 24px 40px;
+        z-index: 1001;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-16px);
+        transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+        overflow-y: auto;
     }
-    .nav-links.open { transform: translateX(0); }
-    .nav-item { font-size: 1.25rem; }
+    .nav-links.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+    .nav-item {
+        font-size: 1.25rem;
+    }
+    .nav-cta {
+        margin-top: 8px;
+        padding: 12px 32px;
+    }
     .contact-wrapper { padding: 28px; }
     .card-top-left { left: 0; }
     .card-bottom-right { right: 0; }

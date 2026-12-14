@@ -198,8 +198,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('nav-links');
-    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navItems.forEach((item) => item.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    function closeMobileMenu() {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        hamburger.classList.toggle('active', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    navItems.forEach((item) => item.addEventListener('click', closeMobileMenu));
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) closeMobileMenu();
+    });
 
     /* 6. INTERSECTION OBSERVER (REVEAL, COUNTERS, SKILL BARS) */
     const revealObserver = new IntersectionObserver(
