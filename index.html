@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tangguh Chandra Wardhana — Full-Stack Developer &amp; Digital Creator</title>
+    <!-- Google Fonts: Space Grotesk & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <!-- Animated Background Canvas & Orbs -->
+    <canvas id="particle-canvas"></canvas>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-bracket">&lt;</span>TANGGUH<span class="logo-accent">.DEV</span><span class="logo-bracket">/&gt;</span>
+            </a>
+            <nav class="nav-links" id="nav-links">
+                <a href="#home" class="nav-item active">Beranda</a>
+                <a href="#about" class="nav-item">Biodata</a>
+                <a href="#skills" class="nav-item">Keahlian</a>
+                <a href="#experience" class="nav-item">Pengalaman</a>
+                <a href="#projects" class="nav-item">Karya</a>
+                <a href="#certifications" class="nav-item">Sertifikasi</a>
+                <a href="#contact" class="nav-item nav-cta">Kontak</a>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION: Foto Cutout Besar di Tengah + Teks Kiri & Kanan -->
+    <section id="home" class="hero-section">
+        <!-- Giant Background Typography (Parallax Marquee) -->
+        <div class="hero-bg-text" aria-hidden="true">
+            <span class="marquee-line">FULL-STACK DEVELOPER • FROM CODE TO CLOUD • UI/UX &amp; DIGITAL CREATOR • </span>
+        </div>
+
+        <div class="hero-container">
+            <!-- KOLOM KIRI -->
+            <div class="hero-left reveal-left">
+                <div class="status-badge">
+                    <span class="pulse-dot"></span>
+                    <span>Open to Work • Remote / On-Site / Hybrid</span>
+                </div>
+                <p class="hero-greeting">Halo, Saya <span class="pronoun-tag">(He/Him)</span></p>
+                <h1 class="hero-name">
+                    <span class="gradient-text">TANGGUH</span><br>
+                    CHANDRA W.
+                </h1>
+                <div class="typing-wrapper">
+                    <span class="typing-prefix">Fokus pada </span>
+                    <span class="typing-text" id="typing-text"></span>
+                    <span class="cursor-blink">|</span>
+                </div>
+                <div class="hero-actions">
+                    <a href="#experience" class="btn btn-primary magnetic">
+                        <span>Pengalaman Kerja</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#about" class="btn btn-glass magnetic">
+                        <span>Biodata Lengkap</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- KOLOM TENGAH: FOTO HERO BESAR TANPA BACKGROUND -->
+            <div class="hero-center reveal-scale">
+                <div class="hero-photo-stage" id="hero-stage">
+                    <!-- Ring & Aura Animasi di Belakang Foto -->
+                    <div class="photo-ring ring-outer"></div>
+                    <div class="photo-ring ring-inner"></div>
+                    <div class="photo-backdrop-glow"></div>
+
+                    <!-- Floating Badges di Sekitar Foto -->
+                    <div class="float-card card-top-left" data-speed="2">
+                        <i class="fa-solid fa-server"></i>
+                        <div>
+                            <strong>Code to Cloud</strong>
+                            <span>Full-Stack &amp; API</span>
+                        </div>
+                    </div>
+
+                    <div class="float-card card-bottom-right" data-speed="-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <div>
+                            <strong>Tech &amp; Creative</strong>
+                            <span>Dev • UI/UX • Video</span>
+                        </div>
+                    </div>
+
+                    <!-- FOTO UTAMA (Ganti src dengan foto PNG transparan Tangguh) -->
+                    <img src="assets/hero-photo.png" alt="Tangguh Chandra Wardhana" class="hero-cutout-img" id="hero-img">
+
+                    <!-- Fade Bawah agar menyatu mulus -->
+                    <div class="hero-bottom-fade"></div>
+                </div>
+            </div>
+
+            <!-- KOLOM KANAN -->
+            <div class="hero-right reveal-right">
+                <div class="hero-quote-box glass-card">
+                    <i class="fa-solid fa-terminal quote-icon"></i>
+                    <p class="hero-bio-short">
+                        <strong>Engineering Digital Solutions, From Code to Cloud.</strong> Memadukan rekayasa perangkat lunak, manajemen database, dan kreativitas digital untuk membangun solusi berdampak.
+                    </p>
+                </div>
+
+                <div class="hero-mini-stats">
+                    <div class="stat-item">
+                        <span class="stat-num" data-target="5">0</span><span class="stat-plus">+</span>
+                        <span class="stat-label">Pengalaman Kerja</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-num" data-target="4">0</span><span class="stat-plus">+</span>
+                        <span class="stat-label">Sertifikasi Resmi</span>
+                    </div>
+                </div>
+
+                <div class="hero-socials">
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-pill magnetic" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com" target="_blank" rel="noopener" class="social-pill magnetic" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener" class="social-pill magnetic" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#contact" class="social-pill magnetic" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <a href="#about" class="scroll-indicator">
+            <span>Jelajahi Profil</span>
+            <div class="mouse-icon"><div class="wheel"></div></div>
+        </a>
+    </section>
+
+    <!-- BIODATA / ABOUT SECTION -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">01 // TENTANG SAYA</span>
+                <h2 class="section-title">Biodata &amp; <span class="gradient-text">Profil Pribadi</span></h2>
+                <p class="section-subtitle">Kombinasi antara kemampuan teknis pemrograman dan kreativitas produksi konten digital.</p>
+            </div>
+
+            <div class="about-grid">
+                <!-- Kartu Narasi -->
+                <div class="about-story glass-card tilt-card reveal-left">
+                    <h3>Programmer dengan Ketertarikan Kuat pada Teknologi &amp; Kreativitas Digital</h3>
+                    <p>
+                        Saya <strong>Tangguh Chandra Wardhana</strong>, seorang programmer dan digital creator yang aktif mengembangkan keahlian di bidang pemrograman, pengembangan web/aplikasi, manajemen database, serta video editing dan desain grafis.
+                    </p>
+                    <p>
+                        Saya senang mempelajari tools baru, mengerjakan proyek nyata—mulai dari pengembangan sistem berbasis Laravel hingga pembuatan konten kreatif untuk instansi pemerintah maupun studio—serta terus mengasah sisi teknis dan kreatif secara bersamaan.
+                    </p>
+                    <div class="interest-tags">
+                        <span><i class="fa-solid fa-code"></i> Full-Stack Dev</span>
+                        <span><i class="fa-solid fa-database"></i> Database &amp; API</span>
+                        <span><i class="fa-solid fa-pen-nib"></i> UI/UX &amp; Graphic Design</span>
+                        <span><i class="fa-solid fa-film"></i> Video Editing</span>
+                    </div>
+                </div>
+
+                <!-- Tabel / Grid Biodata Lengkap -->
+                <div class="biodata-card glass-card tilt-card reveal-right">
+                    <div class="biodata-header">
+                        <i class="fa-solid fa-id-card"></i>
+                        <h3>Informasi Diri &amp; Akademik</h3>
+                    </div>
+                    <ul class="biodata-list">
+                        <li>
+                            <span class="bio-label"><i class="fa-solid fa-user"></i> Nama Lengkap</span>
+                            <span class="bio-value">Tangguh Chandra Wardhana</span>
+                        </li>
+                        <li>
+                            <span class="bio-label"><i class="fa-solid fa-location-dot"></i> Domisili</span>
+                            <span class="bio-value">Banjarnegara / Purwokerto, Jawa Tengah</span>
+                        </li>
+                        <li>
+                            <span class="bio-label"><i class="fa-solid fa-building-columns"></i> Pendidikan Tinggi</span>
+                            <span class="bio-value">Universitas Telkom — S1 Sistem Informasi</span>
+                        </li>
+                        <li>
+                            <span class="bio-label"><i class="fa-solid fa-school"></i> Pendidikan Menengah</span>
+                            <span class="bio-value">SMK Telkom Purwokerto — RPL (Nilai: 92.05)</span>
+                        </li>
+                        <li>
+                            <span class="bio-label"><i class="fa-solid fa-users"></i> Organisasi</span>
+                            <span class="bio-value">Marketing Crew Telkom University</span>
+                        </li>
+                        <li>
+                            <span class="bio-label"><i class="fa-solid fa-briefcase"></i> Preferensi Kerja</span>
+                            <span class="bio-value">Remote • On-Site • Hybrid (Indonesia)</span>
+                        </li>
+                        <li>
+                            <span class="bio-label"><i class="fa-solid fa-circle-check"></i> Status</span>
+                            <span class="bio-value status-open">Terbuka untuk Peluang &amp; Kolaborasi</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">02 // KOMPETENSI</span>
+                <h2 class="section-title">Keahlian &amp; <span class="gradient-text">Tech Stack</span></h2>
+                <p class="section-subtitle">Spektrum keahlian dari pengembangan web backend-frontend hingga desain visual.</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card glass-card tilt-card reveal-up">
+                    <div class="skill-icon laravel-color"><i class="fa-brands fa-laravel"></i></div>
+                    <h3>Full-Stack Web &amp; Laravel</h3>
+                    <p>Pengembangan aplikasi web end-to-end, RESTful API integration, dan arsitektur backend-frontend.</p>
+                    <div class="progress-bar"><div class="progress-fill" data-width="92%"></div></div>
+                    <span class="skill-percent">Laravel • PHP • HTML/CSS/JS</span>
+                </div>
+
+                <div class="skill-card glass-card tilt-card reveal-up" style="transition-delay: 0.1s;">
+                    <div class="skill-icon db-color"><i class="fa-solid fa-database"></i></div>
+                    <h3>Database &amp; Cyber Security</h3>
+                    <p>Perancangan dan pengelolaan basis data relasional serta kesadaran keamanan siber.</p>
+                    <div class="progress-bar"><div class="progress-fill" data-width="88%"></div></div>
+                    <span class="skill-percent">MySQL • Oracle DB Foundations</span>
+                </div>
+
+                <div class="skill-card glass-card tilt-card reveal-up" style="transition-delay: 0.2s;">
+                    <div class="skill-icon figma-color"><i class="fa-brands fa-figma"></i></div>
+                    <h3>UI/UX &amp; Graphic Design</h3>
+                    <p>Perancangan wireframe, prototipe antarmuka responsif, dan aset grafis kreatif.</p>
+                    <div class="progress-bar"><div class="progress-fill" data-width="90%"></div></div>
+                    <span class="skill-percent">Figma • Visual &amp; Web Design</span>
+                </div>
+
+                <div class="skill-card glass-card tilt-card reveal-up" style="transition-delay: 0.3s;">
+                    <div class="skill-icon media-color"><i class="fa-solid fa-clapperboard"></i></div>
+                    <h3>Video Editing &amp; Digital Marketing</h3>
+                    <p>Produksi konten kreatif, penulisan artikel, dan strategi komunikasi digital.</p>
+                    <div class="progress-bar"><div class="progress-fill" data-width="89%"></div></div>
+                    <span class="skill-percent">Content Creation • Time Management</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION TIMELINE -->
+    <section id="experience" class="section">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">03 // PENGALAMAN &amp; PENDIDIKAN</span>
+                <h2 class="section-title">Perjalanan <span class="gradient-text">Karier &amp; Akademik</span></h2>
+                <p class="section-subtitle">Rekam jejak magang, peran profesional, organisasi kampus, dan latar belakang pendidikan.</p>
+            </div>
+
+            <div class="timeline">
+                <!-- Item 1 -->
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                        <span class="timeline-date">Okt 2026 — Saat Ini • Purwokerto</span>
+                        <h3>Roadshow, Edufair &amp; Visit</h3>
+                        <h4>Marketing Crew Telkom University</h4>
+                        <p>Berperan aktif dalam tim promosi dan representasi kampus pada kegiatan roadshow, pameran pendidikan (edufair), dan kunjungan sekolah.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="timeline-item reveal-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                        <span class="timeline-date">Jun 2025 — Okt 2025 (5 Bln) • Kotagede, Yogyakarta (On-Site)</span>
+                        <h3>Web Developer (Magang)</h3>
+                        <h4>Xcode (PT. Teknologi Server Indonesia)</h4>
+                        <p>Mengembangkan dan memelihara aplikasi web menggunakan framework <strong>Laravel</strong>, pengelolaan database <strong>MySQL</strong>, serta pemecahan masalah teknis (Problem Solving) di lingkungan produksi.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                        <span class="timeline-date">Apr 2025 — Jun 2025 (3 Bln) • Canberra, Australia (Remote)</span>
+                        <h3>Digital Creator &amp; Graphic Designer (Magang)</h3>
+                        <h4>Ministry of Trade of the Republic of Indonesia (Atase Perdagangan KBRI Canberra)</h4>
+                        <p>Mengikuti program magang Teaching Factory di Kantor Atase Perdagangan KBRI Canberra dengan fokus pada pembuatan konten digital, video editing, desain grafis, penulisan artikel, dan dukungan digital marketing.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="timeline-item reveal-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                        <span class="timeline-date">Jun 2024 — Mei 2025 (1 Thn) • Banyumas, Jawa Tengah</span>
+                        <h3>Full Stack Developer &amp; Web Designer</h3>
+                        <h4>InstaMoment Studio</h4>
+                        <p>Memulai peran sebagai Web Designer paruh waktu (Jun–Agt 2024) kemudian berlanjut sebagai Full Stack Developer (Agt 2024–Mei 2025), menangani pengembangan web berbasis <strong>Laravel</strong> dan desain grafis.</p>
+                    </div>
+                </div>
+
+                <!-- Item 5: Pendidikan -->
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card">
+                        <span class="timeline-date">Pendidikan</span>
+                        <h3>Universitas Telkom &amp; SMK Telkom Purwokerto</h3>
+                        <h4>Baccalauréat in Information Systems • Rekayasa Perangkat Lunak (IPK/Nilai: 92.05)</h4>
+                        <p>Menempuh pendidikan tinggi di bidang Sistem Informasi Universitas Telkom setelah menyelesaikan jurusan Rekayasa Perangkat Lunak di SMK Telkom Purwokerto dengan predikat sangat memuaskan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS & FEATURED WORKS SECTION -->
+    <section id="projects" class="section">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">04 // KARYA &amp; SOROTAN</span>
+                <h2 class="section-title">Proyek &amp; <span class="gradient-text">Karya Pilihan</span></h2>
+                <p class="section-subtitle">Beberapa proyek pengembangan web dan karya visual yang pernah dikerjakan.</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="project-filters reveal-up">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="web">Full-Stack Web</button>
+                <button class="filter-btn" data-filter="creative">Digital &amp; Cartoon</button>
+                <button class="filter-btn" data-filter="ui">UI/UX</button>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1: JayraConstruction -->
+                <article class="project-card glass-card tilt-card reveal-up" data-category="web">
+                    <div class="project-thumb thumb-1">
+                        <span class="project-badge">Web Development</span>
+                        <i class="fa-solid fa-building project-thumb-icon"></i>
+                    </div>
+                    <div class="project-body">
+                        <h3>JayraConstruction Website</h3>
+                        <p>Pengembangan website profil dan layanan perusahaan konstruksi dengan tampilan modern, responsif, dan terstruktur.</p>
+                        <div class="project-tech">
+                            <span>Laravel</span><span>MySQL</span><span>Frontend-Backend</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#contact" class="btn-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Detail Proyek</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: ASEAN & China Cartoon Contest -->
+                <article class="project-card glass-card tilt-card reveal-up" data-category="creative" style="transition-delay: 0.1s;">
+                    <div class="project-thumb thumb-2">
+                        <span class="project-badge">International Illustration</span>
+                        <i class="fa-solid fa-palette project-thumb-icon"></i>
+                    </div>
+                    <div class="project-body">
+                        <h3>China &amp; ASEAN Relationship Cartoon</h3>
+                        <p>Karya ilustrasi/kartun untuk ajang <em>International Cartoon Contest People of China &amp; ASEAN Relationship 2024</em> (Bentara Budaya).</p>
+                        <div class="project-tech">
+                            <span>Graphic Design</span><span>Illustration</span><span>Visual Storytelling</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#certifications" class="btn-link"><i class="fa-solid fa-award"></i> Lihat Penghargaan</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: KBRI Canberra Digital Content -->
+                <article class="project-card glass-card tilt-card reveal-up" data-category="ui" style="transition-delay: 0.2s;">
+                    <div class="project-thumb thumb-3">
+                        <span class="project-badge">Digital Content &amp; UI</span>
+                        <i class="fa-solid fa-earth-asia project-thumb-icon"></i>
+                    </div>
+                    <div class="project-body">
+                        <h3>Trade Attaché Canberra Digital Media</h3>
+                        <p>Produksi materi visual, video editing, dan publikasi digital untuk Kantor Atase Perdagangan KBRI Canberra.</p>
+                        <div class="project-tech">
+                            <span>Digital Marketing</span><span>Video Editing</span><span>Figma</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#experience" class="btn-link"><i class="fa-solid fa-briefcase"></i> Lihat Pengalaman</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section id="certifications" class="section">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">05 // LISENSI &amp; SERTIFIKASI</span>
+                <h2 class="section-title">Sertifikasi &amp; <span class="gradient-text">Pencapaian</span></h2>
+                <p class="section-subtitle">Validasi kompetensi resmi di bidang database, keamanan siber, UI/UX, dan desain grafis.</p>
+            </div>
+
+            <div class="cert-grid">
+                <!-- Cert 1 -->
+                <div class="cert-card glass-card tilt-card reveal-up">
+                    <div class="cert-top">
+                        <div class="cert-icon oracle-bg"><i class="fa-solid fa-database"></i></div>
+                        <span class="cert-date">Des 2025</span>
+                    </div>
+                    <h3>Database Foundations</h3>
+                    <p class="cert-issuer">Oracle</p>
+                    <span class="cert-skill">Full-Stack Development • Database</span>
+                </div>
+
+                <!-- Cert 2 -->
+                <div class="cert-card glass-card tilt-card reveal-up" style="transition-delay: 0.1s;">
+                    <div class="cert-top">
+                        <div class="cert-icon sanber-bg"><i class="fa-brands fa-figma"></i></div>
+                        <span class="cert-date">Feb 2025</span>
+                    </div>
+                    <h3>UI/UX Design Bootcamp</h3>
+                    <p class="cert-issuer">SanberCode</p>
+                    <span class="cert-skill">ID: 5632/182/SNBR/BOOTCAMP-KR/II/2025</span>
+                </div>
+
+                <!-- Cert 3 -->
+                <div class="cert-card glass-card tilt-card reveal-up" style="transition-delay: 0.2s;">
+                    <div class="cert-top">
+                        <div class="cert-icon bentara-bg"><i class="fa-solid fa-paintbrush"></i></div>
+                        <span class="cert-date">Sep 2024</span>
+                    </div>
+                    <h3>International Cartoon Contest: China &amp; ASEAN Relationship 2024</h3>
+                    <p class="cert-issuer">Bentara Budaya</p>
+                    <span class="cert-skill">Graphic Design • Visual Arts</span>
+                </div>
+
+                <!-- Cert 4 -->
+                <div class="cert-card glass-card tilt-card reveal-up" style="transition-delay: 0.3s;">
+                    <div class="cert-top">
+                        <div class="cert-icon telkom-bg"><i class="fa-solid fa-shield-halved"></i></div>
+                        <span class="cert-date">Jul 2024</span>
+                    </div>
+                    <h3>Cyber Security Awareness</h3>
+                    <p class="cert-issuer">Telkom Indonesia</p>
+                    <span class="cert-skill">Problem Solving • Full-Stack Development</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="contact-wrapper glass-card reveal-up">
+                <div class="contact-info">
+                    <span class="section-tag">06 // KONTAK &amp; KOLABORASI</span>
+                    <h2>Mari Terhubung &amp; <span class="gradient-text">Berkolaborasi!</span></h2>
+                    <p>Terbuka untuk peluang kerja Full-Stack Developer, Web/UI-UX Design, maupun kolaborasi proyek kreatif (Remote, On-Site, atau Hybrid).</p>
+
+                    <div class="contact-methods">
+                        <div class="c-method">
+                            <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <span>Lokasi</span>
+                                <strong>Banjarnegara / Purwokerto, Jawa Tengah</strong>
+                            </div>
+                        </div>
+                        <div class="c-method">
+                            <div class="c-icon"><i class="fa-brands fa-linkedin"></i></div>
+                            <div>
+                                <span>LinkedIn</span>
+                                <strong>Tangguh Chandra Wardhana</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Nama Kamu / Perusahaan</label>
+                        <input type="text" id="name" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Alamat Email</label>
+                        <input type="email" id="email" placeholder="nama@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Pesan / Tawaran Proyek</label>
+                        <textarea id="message" rows="4" placeholder="Halo Tangguh, saya tertarik untuk berdiskusi mengenai..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full magnetic">
+                        <span>Kirim Pesan Sekarang</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                    <p class="form-feedback" id="form-feedback"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="#home" class="logo">
+                <span class="logo-bracket">&lt;</span>TANGGUH<span class="logo-accent">.DEV</span><span class="logo-bracket">/&gt;</span>
+            </a>
+            <p>&copy; 2026 Tangguh Chandra Wardhana — Engineering Digital Solutions, From Code to Cloud.</p>
+            <a href="#home" class="back-to-top" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
