@@ -1106,7 +1106,6 @@ ul {
    RESPONSIVE DESIGN
 ========================================================= */
 @media (max-width: 768px) {
-    /* Typing text 1 baris permanen agar tidak naik-turun */
     .typing-wrapper {
         display: block;
         width: 100%;
@@ -1116,24 +1115,17 @@ ul {
         height: 24px;
         margin-bottom: 20px;
     }
-
-    /* Tombol Pengalaman & Biodata sejajar kiri-kanan */
     .hero-actions {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 10px;
         width: 100%;
-        max-width: 360px;
     }
-
     .hero-actions .btn {
         width: 100%;
         padding: 12px 10px;
         font-size: 0.85rem;
-        white-space: nowrap;
     }
-
-    /* Hamburger & Mobile Navbar */
     .hamburger {
         display: flex;
         z-index: 1005;
@@ -1184,37 +1176,28 @@ ul {
         margin-top: 8px;
         padding: 12px 32px;
     }
-
-    /* Kotak mengambang dipindah ke area bawah kiri & kanan agar tidak menutupi muka */
+    .contact-wrapper { padding: 28px; }
     .float-card {
-        padding: 7px 10px;
+        padding: 8px 12px;
         gap: 8px;
-        border-radius: 12px;
     }
     .float-card i {
-        width: 28px;
-        height: 28px;
-        font-size: 0.8rem;
+        width: 30px;
+        height: 30px;
+        font-size: 0.85rem;
     }
-    .float-card strong {
-        font-size: 0.75rem;
-    }
-    .float-card span {
-        font-size: 0.65rem;
-    }
+    .float-card strong { font-size: 0.78rem; }
+    .float-card span { font-size: 0.68rem; }
     .card-top-left {
         top: auto;
-        bottom: 58px;
-        left: -10px;
+        bottom: 64px;
+        left: 0;
     }
     .card-bottom-right {
         top: auto;
-        bottom: 12px;
-        right: -10px;
+        bottom: 10px;
+        right: 0;
     }
-
-    /* Contact & Biodata */
-    .contact-wrapper { padding: 28px; }
     .biodata-list li { flex-direction: column; align-items: flex-start; gap: 4px; }
     .bio-value { text-align: left; }
 }
