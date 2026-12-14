@@ -1122,6 +1122,31 @@ ul {
 }
 
 @media (max-width: 768px) {
+    /* 1. Teks ketikan 1 baris tetap agar gambar & tombol tidak naik turun */
+    .typing-wrapper {
+        display: block;
+        width: 100%;
+        font-size: 0.85rem;
+        white-space: nowrap;
+        overflow: hidden;
+        height: 24px;
+        margin-bottom: 20px;
+    }
+
+    /* 2. Tombol Pengalaman & Biodata sejajar kiri-kanan */
+    .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        width: 100%;
+    }
+    .hero-actions .btn {
+        width: 100%;
+        padding: 12px 10px;
+        font-size: 0.85rem;
+    }
+
+    /* 3. Hamburger & Mobile Menu */
     .hamburger {
         display: flex;
         z-index: 1005;
@@ -1172,9 +1197,36 @@ ul {
         margin-top: 8px;
         padding: 12px 32px;
     }
+
+    /* 4. Perkecil & geser kotak Code to Cloud ke bawah agar wajah tidak tertutup */
+    .float-card {
+        padding: 7px 11px;
+        gap: 8px;
+        border-radius: 12px;
+    }
+    .float-card i {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8rem;
+    }
+    .float-card strong {
+        font-size: 0.75rem;
+    }
+    .float-card span {
+        font-size: 0.65rem;
+    }
+    .card-top-left {
+        top: auto;
+        bottom: 62px;
+        left: 0;
+    }
+    .card-bottom-right {
+        top: auto;
+        bottom: 10px;
+        right: 0;
+    }
+
     .contact-wrapper { padding: 28px; }
-    .card-top-left { left: 0; }
-    .card-bottom-right { right: 0; }
     .biodata-list li { flex-direction: column; align-items: flex-start; gap: 4px; }
     .bio-value { text-align: left; }
 }
