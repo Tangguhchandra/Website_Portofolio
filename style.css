@@ -1106,98 +1106,94 @@ ul {
    RESPONSIVE DESIGN
 ========================================================= */
 @media (max-width: 768px) {
-    .typing-wrapper {
-        display: block;
-        width: 100%;
-        font-size: 0.85rem;
-        white-space: nowrap;
-        overflow: hidden;
-        height: 24px;
-        margin-bottom: 20px;
-    }
-    .hero-actions {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        width: 100%;
-    }
-    .hero-actions .btn {
-        width: 100%;
-        padding: 12px 10px;
-        font-size: 0.85rem;
-    }
-    .hamburger {
-        display: flex;
-        z-index: 1005;
-        position: relative;
-        padding: 6px;
-    }
-    .hamburger.active span:nth-child(1) {
-        transform: translateY(8.5px) rotate(45deg);
-    }
-    .hamburger.active span:nth-child(2) {
-        opacity: 0;
-        transform: scaleX(0);
-    }
-    .hamburger.active span:nth-child(3) {
-        transform: translateY(-8.5px) rotate(-45deg);
-    }
-    .nav-links {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100dvh;
-        min-height: 100vh;
-        background: rgba(7, 8, 15, 0.98);
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 24px;
-        padding: 80px 24px 40px;
-        z-index: 1001;
-        opacity: 0;
-        visibility: hidden;
-        transform: translateY(-16px);
-        transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
-        overflow-y: auto;
-    }
-    .nav-links.open {
-        opacity: 1;
-        visibility: visible;
-        transform: translateY(0);
-    }
-    .nav-item {
-        font-size: 1.25rem;
-    }
-    .nav-cta {
-        margin-top: 8px;
-        padding: 12px 32px;
-    }
-    .contact-wrapper { padding: 28px; }
-    .float-card {
-        padding: 8px 12px;
-        gap: 8px;
-    }
-    .float-card i {
-        width: 30px;
-        height: 30px;
-        font-size: 0.85rem;
-    }
-    .float-card strong { font-size: 0.78rem; }
-    .float-card span { font-size: 0.68rem; }
-    .card-top-left {
-        top: auto;
-        bottom: 64px;
-        left: 0;
-    }
-    .card-bottom-right {
-        top: auto;
-        bottom: 10px;
-        right: 0;
-    }
-    .biodata-list li { flex-direction: column; align-items: flex-start; gap: 4px; }
-    .bio-value { text-align: left; }
+  .typing-wrapper {
+    display: block;
+    width: 100%;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    height: 24px;
+    margin-bottom: 20px;
+  }
+
+  .hamburger {
+    display: flex;
+    z-index: 1005;
+    position: relative;
+    padding: 6px;
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100dvh;
+    min-height: 100vh;
+    background: rgba(7, 8, 15, 0.98);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 80px 24px 40px;
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-16px);
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+    overflow-y: auto;
+  }
+
+  .nav-links.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-item {
+    font-size: 1.25rem;
+  }
+
+  .nav-cta {
+    margin-top: 8px;
+    padding: 12px 32px;
+  }
+
+  .contact-wrapper {
+    padding: 28px;
+  }
+
+  .card-top-left {
+    left: 0;
+  }
+
+  .card-bottom-right {
+    right: 0;
+  }
+
+  .biodata-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .bio-value {
+    text-align: left;
+  }
 }
+
