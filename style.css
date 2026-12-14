@@ -1105,95 +1105,76 @@ ul {
 /* =========================================================
    RESPONSIVE DESIGN
 ========================================================= */
-@media (max-width: 768px) {
-  .typing-wrapper {
-    display: block;
-    width: 100%;
-    font-size: 0.85rem;
-    white-space: nowrap;
-    overflow: hidden;
-    height: 24px;
-    margin-bottom: 20px;
-  }
-
-  .hamburger {
-    display: flex;
-    z-index: 1005;
-    position: relative;
-    padding: 6px;
-  }
-
-  .hamburger.active span:nth-child(1) {
-    transform: translateY(8.5px) rotate(45deg);
-  }
-
-  .hamburger.active span:nth-child(2) {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-
-  .hamburger.active span:nth-child(3) {
-    transform: translateY(-8.5px) rotate(-45deg);
-  }
-
-  .nav-links {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100dvh;
-    min-height: 100vh;
-    background: rgba(7, 8, 15, 0.98);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 24px;
-    padding: 80px 24px 40px;
-    z-index: 1001;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-16px);
-    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
-    overflow-y: auto;
-  }
-
-  .nav-links.open {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-
-  .nav-item {
-    font-size: 1.25rem;
-  }
-
-  .nav-cta {
-    margin-top: 8px;
-    padding: 12px 32px;
-  }
-
-  .contact-wrapper {
-    padding: 28px;
-  }
-
-  .card-top-left {
-    left: 0;
-  }
-
-  .card-bottom-right {
-    right: 0;
-  }
-
-  .biodata-list li {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-
-  .bio-value {
-    text-align: left;
-  }
+@media (max-width: 1024px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+    }
+    .hero-left { align-items: center; order: 1; }
+    .hero-center { order: 2; }
+    .hero-photo-stage { height: 460px; max-width: 380px; }
+    .hero-cutout-img { max-height: 450px; }
+    .ring-outer { width: 340px; height: 340px; }
+    .ring-inner { width: 260px; height: 260px; }
+    .hero-right { order: 3; align-items: center; max-width: 540px; margin: 0 auto; }
+    .about-grid, .contact-wrapper { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+        z-index: 1005;
+        position: relative;
+        padding: 6px;
+    }
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(8.5px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-8.5px) rotate(-45deg);
+    }
+    .nav-links {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100dvh;
+        min-height: 100vh;
+        background: rgba(7, 8, 15, 0.98);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        padding: 80px 24px 40px;
+        z-index: 1001;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-16px);
+        transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+        overflow-y: auto;
+    }
+    .nav-links.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+    .nav-item {
+        font-size: 1.25rem;
+    }
+    .nav-cta {
+        margin-top: 8px;
+        padding: 12px 32px;
+    }
+    .contact-wrapper { padding: 28px; }
+    .card-top-left { left: 0; }
+    .card-bottom-right { right: 0; }
+    .biodata-list li { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .bio-value { text-align: left; }
+}
